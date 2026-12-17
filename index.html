@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>City Gear Pro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="rotate-lock-overlay" class="rotate-overlay hidden">
+    <div class="rotate-box">
+      <h2>أدر الهاتف بالعرض (Landscape)</h2>
+      <p>لعبة City Gear Pro تعمل في الوضع الأفقي الكامل فقط.</p>
+    </div>
+  </div>
+
+  <!-- 1. شاشة البداية -->
+  <section id="splash-screen" class="screen active splash-screen">
+    <div class="splash-content">
+      <div class="brand-tag">OFFLINE RACING EDITION</div>
+      <h1 class="brand-title">CITY GEAR PRO</h1>
+      <p class="brand-desc">قيادة • حودات • مانيوال وأوتوماتيك • 7 مهمات</p>
+      <button id="btn-enter-modes" class="btn-primary-lg">دخول</button>
+    </div>
+  </section>
+
+  <!-- 2. شاشة الأوضاع والإحصائيات -->
+  <section id="modes-screen" class="screen modes-screen">
+    <div class="top-bar">
+      <div class="wallet-pill gold-pill">G <span id="modes-gold">8</span></div>
+      <div class="top-nav-group">
+        <button class="top-btn" data-open-modal="profile-modal">البروفايل</button>
+        <button class="top-btn" data-open-modal="shop-modal">المتجر</button>
+        <button class="top-btn" data-open-modal="settings-modal">الإعدادات</button>
+      </div>
+      <div class="wallet-pill coin-pill">C <span id="modes-coins">2440</span></div>
+    </div>
+
+    <div class="modes-main">
+      <div class="driver-stats-panel">
+        <div class="rank-badge">E</div>
+        <div class="score-big" id="stat-score">10771</div>
+        <div class="stat-line"><span>Driver Level</span><strong id="stat-level">7</strong></div>
+        <div class="stat-line"><span>Mission Clear</span><strong id="stat-clears">76</strong></div>
+        <div class="stat-line"><span>Win / Lose</span><strong id="stat-wl">21 / 20</strong></div>
+      </div>
+
+      <div class="modes-carousel">
+        <button id="prev-mode-btn" class="side-arrow">&lt;</button>
+        <div class="modes-cards">
+          <div class="mode-card" data-mode="ONLINE">
+            <div class="mode-visual mode-v1"></div>
+            <div class="mode-label">Online Match</div>
+          </div>
+          <div class="mode-card active-mode" data-mode="VS_FRIEND">
+            <div class="mode-visual mode-v2"></div>
+            <div class="mode-label">vs Friend</div>
+          </div>
+          <div class="mode-card" data-mode="CHANNEL">
+            <div class="mode-visual mode-v3"></div>
+            <div class="mode-label">Channel</div>
+          </div>
+        </div>
+        <button id="next-mode-btn" class="side-arrow">&gt;</button>
+      </div>
+    </div>
+
+    <div class="modes-bottom-bar">
+      <button id="btn-modes-back" class="nav-triangle-red" aria-label="Back"></button>
+      <div class="selected-mode-info">المود المختار: <strong id="selected-mode-name">vs Friend</strong></div>
+      <button id="btn-go-garage" class="single-green-arrow" aria-label="Next"></button>
+    </div>
+  </section>
+
+  <!-- 3. شاشة السيارة والمهمة والطريق -->
+  <section id="garage-screen" class="screen garage-screen">
+    <div class="top-bar">
+      <div class="wallet-pill gold-pill">G <span id="garage-gold">8</span></div>
+      <div class="top-nav-group">
+        <button class="top-btn" data-open-modal="profile-modal">البروفايل</button>
+        <button class="top-btn" data-open-modal="shop-modal">المتجر</button>
+        <button class="top-btn" data-open-modal="settings-modal">الإعدادات</button>
+      </div>
+      <div class="wallet-pill coin-pill">C <span id="garage-coins">2440</span></div>
+    </div>
+
+    <div class="garage-center">
+      <div class="car-header">
+        <span id="garage-car-class" class="car-class-badge">A CLASS</span>
+        <h2 id="garage-car-name" class="car-title">KOS</h2>
+        <span id="garage-car-gear" class="car-gear-badge">MANUAL (R 1-6)</span>
+      </div>
+
+      <div class="car-stage">
+        <button id="btn-prev-car" class="side-arrow">&lt;</button>
+        <div class="car-frame">
+          <img id="garage-car-img" src="car1.jpg" alt="Car" />
+        </div>
+        <button id="btn-next-car" class="side-arrow">&gt;</button>
+      </div>
+
+      <div class="condition-box">
+        <div class="condition-top">
+          <span>Condition</span>
+          <strong id="condition-value">100%</strong>
+        </div>
+        <div class="condition-meter">
+          <div id="condition-bar-fill" class="condition-fill"></div>
+        </div>
+        <div class="condition-bottom">
+          <span id="condition-text">No need to repair</span>
+          <button id="btn-repair" class="repair-btn" title="إصلاح السيارة">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="garage-bottom">
+      <button id="btn-garage-red-back" class="nav-triangle-red" title="رجوع"></button>
+
+      <!-- اختيار المهمة واختيار الطريق جنب بعض -->
+      <div class="selectors-row">
+        <div class="mission-picker">
+          <button id="btn-prev-mission" class="mission-arrow">&lt;</button>
+          <div class="mission-box">
+            <div id="mission-badge" class="mission-badge">H</div>
+            <div class="mission-meta">
+              <div id="mission-name" class="mission-name">HIGHWAY</div>
+              <div class="mission-sub">
+                <span id="mission-record">RECORD 8223</span> •
+                <span id="mission-time-label">TIME 03:00</span>
+              </div>
+            </div>
+          </div>
+          <button id="btn-next-mission" class="mission-arrow">&gt;</button>
+        </div>
+
+        <div class="road-picker">
+          <button id="btn-prev-road" class="mission-arrow">&lt;</button>
+          <div class="road-box">
+            <img id="road-thumb-img" src="way1.jpg" alt="Road" class="road-thumb" />
+            <div class="road-meta">
+              <div id="road-name" class="road-name">WAY 1</div>
+              <div id="road-desc" class="road-sub">طريق سريع</div>
+            </div>
+          </div>
+          <button id="btn-next-road" class="mission-arrow">&gt;</button>
+        </div>
+      </div>
+
+      <button id="btn-garage-green-play" class="nav-triangle-green" title="بدء اللعب"></button>
+    </div>
+  </section>
+
+  <!-- 4. شاشة اللعب -->
+  <section id="drive-screen" class="screen drive-screen">
+    <canvas id="road-canvas"></canvas>
+
+    <div id="countdown-overlay" class="countdown-overlay hidden">
+      <div id="countdown-number" class="countdown-number">3</div>
+      <div id="countdown-mission-title" class="countdown-sub">HIGHWAY</div>
+    </div>
+
+    <div class="hud-top-row">
+      <div class="cam-and-time">
+        <button id="btn-camera" class="cam-btn" title="تغيير الكاميرا">CAM 1</button>
+        <div class="time-wrap">
+          <div class="time-label">Time</div>
+          <div id="hud-timer" class="time-digital">03:00</div>
+          <div class="time-bar"><div id="hud-time-fill" class="time-fill"></div></div>
+        </div>
+      </div>
+
+      <div id="mirrors-touch-zone" class="mirrors-zone">
+        <div class="mirror-slot" data-mirror="left">
+          <canvas id="mirror-left" class="mirror-canvas"></canvas>
+          <span class="mirror-tag">L</span>
+        </div>
+        <div class="mirror-slot mirror-center-slot" data-mirror="center">
+          <canvas id="mirror-center" class="mirror-canvas"></canvas>
+          <span class="mirror-tag">M</span>
+        </div>
+        <div class="mirror-slot" data-mirror="right">
+          <canvas id="mirror-right" class="mirror-canvas"></canvas>
+          <span class="mirror-tag">R</span>
+        </div>
+      </div>
+
+      <div class="hud-right-status">
+        <div class="mini-stat">HP: <strong id="hud-hp">100%</strong></div>
+        <button id="btn-pause" class="pause-mini-btn">II</button>
+      </div>
+    </div>
+
+    <div id="turn-sign" class="turn-sign hidden">
+      <div id="turn-arrow-icon" class="turn-arrow-icon">➜</div>
+      <div id="turn-text" class="turn-text">حود يمين</div>
+    </div>
+
+    <div id="gearbox-panel" class="gearbox-panel"></div>
+
+    <!-- عجلة القيادة + كلاكس شاحنة في منتصفها -->
+    <div class="wheel-dock">
+      <div id="steering-wheel" class="steering-wheel" aria-label="Steering Wheel">
+        <div class="wheel-spoke-left"></div>
+        <div class="wheel-spoke-right"></div>
+        <div class="wheel-spoke-bottom"></div>
+        <button id="btn-horn" class="wheel-horn-center" title="كلاكس شاحنة" aria-label="Truck Horn">HORN</button>
+      </div>
+      <div class="wheel-steer-zones">
+        <button id="wheel-turn-left" class="wheel-zone-btn" aria-label="Turn Left">↺</button>
+        <button id="wheel-turn-right" class="wheel-zone-btn" aria-label="Turn Right">↻</button>
+      </div>
+    </div>
+
+    <!-- العدادات -->
+    <div class="gauges-panel">
+      <div class="gauge-box">
+        <div id="speed-needle-num" class="gauge-num">0</div>
+        <div class="gauge-unit">km/h</div>
+        <div class="gauge-track"><div id="speed-bar" class="gauge-fill speed-fill"></div></div>
+      </div>
+
+      <div class="turn-signals-indicators">
+        <span id="sig-left" class="ind-arrow">◄</span>
+        <span class="ind-hazard">▲</span>
+        <span id="sig-right" class="ind-arrow">►</span>
+      </div>
+
+      <div class="gauge-box">
+        <div id="fuel-pct-num" class="gauge-num">100%</div>
+        <div class="gauge-unit">FUEL (E → F)</div>
+        <div class="gauge-track"><div id="fuel-bar" class="gauge-fill fuel-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- الدواسات بدون أسماء: دبرياج (مانيوال) + فرامل + بنزين -->
+    <div class="pedals-panel" dir="ltr">
+      <button id="pedal-clutch" class="pedal-btn clutch-pedal hidden" aria-label="Clutch Pedal"></button>
+      <button id="pedal-brake" class="pedal-btn brake-pedal" aria-label="Brake Pedal"></button>
+      <button id="pedal-gas" class="pedal-btn gas-pedal" aria-label="Gas Pedal"></button>
+    </div>
+  </section>
+
+  <!-- مودال المتجر -->
+  <div id="shop-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3>المتجر (22 سيارة)</h3>
+        <button class="modal-close" data-close-modal="shop-modal">✕</button>
+      </div>
+      <div id="shop-grid" class="shop-grid"></div>
+    </div>
+  </div>
+
+  <!-- مودال البروفايل -->
+  <div id="profile-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>البروفايل</h3>
+        <button class="modal-close" data-close-modal="profile-modal">✕</button>
+      </div>
+      <div id="profile-body" class="modal-body-pad"></div>
+    </div>
+  </div>
+
+  <!-- مودال الإعدادات -->
+  <div id="settings-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>الإعدادات</h3>
+        <button class="modal-close" data-close-modal="settings-modal">✕</button>
+      </div>
+      <div class="modal-body-pad settings-form">
+        <label class="toggle-item">
+          <span>الموسيقى المشجعة</span>
+          <input type="checkbox" id="cfg-music" checked />
+        </label>
+        <label class="toggle-item">
+          <span>صوت الموتور والكلاكس</span>
+          <input type="checkbox" id="cfg-sound" checked />
+        </label>
+        <label class="toggle-item">
+          <span>اتجاه الطريق</span>
+          <select id="cfg-road-dir">
+            <option value="two-way">اتجاهين عكس بعض</option>
+            <option value="one-way">اتجاه واحد</option>
+          </select>
+        </label>
+        <label class="toggle-item">
+          <span>إظهار المرايات الثلاث</span>
+          <input type="checkbox" id="cfg-mirrors" checked />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- رسالة تأكيد الخروج عند الضغط مرتين على زر الرجوع -->
+  <div id="exit-confirm-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-sm">
+      <h3>هل متأكد أنك تريد الخروج؟</h3>
+      <div class="modal-btns">
+        <button id="btn-exit-yes" class="btn-danger">نعم، خروج</button>
+        <button id="btn-exit-no" class="btn-neutral">لا، بقاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة نتيجة المهمة -->
+  <div id="end-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-sm">
+      <h3 id="end-title">انتهى الدور</h3>
+      <p id="end-summary"></p>
+      <div class="modal-btns">
+        <button id="btn-end-retry" class="btn-primary-sm">إعادة</button>
+        <button id="btn-end-garage" class="btn-neutral">الجراج</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
