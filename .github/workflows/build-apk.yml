@@ -23,7 +23,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: Install ImageMagick for app icon generation
         run: sudo apt-get update && sudo apt-get install -y imagemagick
@@ -60,7 +60,6 @@ jobs:
             done
           fi
 
-          # جعل التطبيق يفتح بالوضع الأفقي (Landscape)
           python3 -c '
           p = "android/app/src/main/AndroidManifest.xml"
           with open(p, "r", encoding="utf-8") as f:
