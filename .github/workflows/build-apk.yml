@@ -1,0 +1,83 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install ImageMagick for app icon generation
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
+
+      - name: Prepare www folder
+        run: |
+          mkdir -p www
+          cp index.html style.css game.js photo.jpg car*.jpg way*.jpg www/ 2>/dev/null || true
+
+      - name: Initialize Capacitor and add Android
+        run: |
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "City Gear Pro" "com.citygear.pro" --web-dir=www
+          npx cap add android
+
+      - name: Apply photo.jpg as Android app icon & lock landscape
+        run: |
+          if [ -f "photo.jpg" ]; then
+            declare -A sizes=(
+              ["mipmap-mdpi"]=48
+              ["mipmap-hdpi"]=72
+              ["mipmap-xhdpi"]=96
+              ["mipmap-xxhdpi"]=144
+              ["mipmap-xxxhdpi"]=192
+            )
+            for folder in "${!sizes[@]}"; do
+              px=${sizes[$folder]}
+              target_dir="android/app/src/main/res/$folder"
+              mkdir -p "$target_dir"
+              convert "photo.jpg" -resize "${px}x${px}!" "$target_dir/ic_launcher.png"
+              convert "photo.jpg" -resize "${px}x${px}!" "$target_dir/ic_launcher_round.png"
+              convert "photo.jpg" -resize "${px}x${px}!" "$target_dir/ic_launcher_foreground.png"
+            done
+          fi
+
+          # جعل التطبيق يفتح بالوضع الأفقي (Landscape)
+          python3 -c '
+          p = "android/app/src/main/AndroidManifest.xml"
+          with open(p, "r", encoding="utf-8") as f:
+              txt = f.read()
+          if "android:screenOrientation=" not in txt:
+              txt = txt.replace("<activity", "<activity android:screenOrientation=\"sensorLandscape\"", 1)
+          with open(p, "w", encoding="utf-8") as f:
+              f.write(txt)
+          '
+
+      - name: Sync web files and build APK
+        run: |
+          npx cap sync android
+          cd android && ./gradlew assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: city-gear-pro-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
